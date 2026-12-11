@@ -28,8 +28,9 @@ exec nm-applet --indicator
 # exec env RUST_BACKTRACE=1 RUST_LOG=swayr=debug swayrd > /tmp/swayrd.log 2>&1
 
 # Remove window title bars, retain a 2-pixel border
-default_border pixel 2
-default_floating_border pixel 2
+default_border pixel 5
+default_floating_border pixel 5
+smart_borders off
 
 # Use pactl to adjust volume in PulseAudio/PipeWire.
 #bindsym KEY_VOLUMEUP exec wpctl set-sink-volume @DEFAULT_SINK@ +10%
@@ -64,7 +65,7 @@ floating_modifier $mod
 bindsym $mod+Return exec $term
 
 # start launcher (replaces X11 rofi)
-bindsym $mod+space exec $menu
+bindsym $mod+r exec $menu
  
 # change focus
 bindsym $mod+h focus left
@@ -91,7 +92,14 @@ bindsym $mod+s layout stacking
 bindsym $mod+e layout toggle split
 
 
-bindsym $mod+w exec swwayr switch-window
+bindsym $mod+w exec /home/pvt/.cargo/bin/swayr switch-window
+
+# To Switch Workspaces (Shows all workspaces, empty or active)
+bindsym $mod+t exec /home/pvt/.cargo/bin/swayr switch-workspace
+
+# To Move a Window (Sends the current window to any workspace you pick)
+bindsym $mod+Shift+t exec /home/pvt/.cargo/bin/swayr move-focused-to-workspace
+
 
 # toggle tiling / floating
 bindsym $mod+Shift+space floating toggle
@@ -166,7 +174,7 @@ mode "resize" {
         bindsym $mod+r mode "default"
 }
 
-bindsym $mod+r mode "resize"
+#bindsym $mod+r mode "resize"
 
 # bar {
 #     output *
